@@ -7,7 +7,7 @@ const port = 8000;
 app.use(express.json());
 
 // Data
-const users = [
+let users = [
   {
     id: 1,
     name: 'john',
@@ -32,7 +32,7 @@ app.get('/users', (req, res) => {
 
 // Register user
 app.post('/register', (req, res) => {
-  console.log('BODY:', req.body);
+  console.log('BODY INFO', req.body);
 
   if (!req.body || !req.body.name || !req.body.age) {
     return res.status(400).json({
@@ -43,16 +43,41 @@ app.post('/register', (req, res) => {
   const newUser = {
     id: users.length + 1,
     name: req.body.name,
-    age: req.body.age
+    age: req.body.age,
+    // dbo:req.body.dbo
   };
 
-  users.push(newUser);
 
-  res.status(201).json({
-    message: 'success',
-    user: newUser
-  });
+  
+  users.push(newUser);
+res.status(201).json(users)
+
 });
+
+
+// another get
+
+
+app.get('/test',(req,res)=>{
+  res.send('Hi Mohamed Abdulakdir')
+})
+
+
+
+
+// delete user
+
+app.delete('/delete-user/:id', (req,res)=>{
+
+const deleteUser=req.params.id
+
+users=users.filter((users)=>users.id!==deleteUser)
+res.json(users)
+
+
+})
+
+
 
 // Start server
 app.listen(port, () => {
